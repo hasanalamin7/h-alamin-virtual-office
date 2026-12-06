@@ -1,1 +1,15 @@
 
+{
+  "id": "/",
+  "name": "H ALAMIN VIRTUAL OFFICE",
+  "short_name": "H ALAMIN OFFICE",
+  "description": "Where Humans & AI Build the Future.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101b19",
+  "theme_color": "#101b19",
+  "lang": "en",
+  "categories": ["business", "productivity"]
+}
