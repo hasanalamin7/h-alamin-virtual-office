@@ -4,13 +4,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-
 <meta name="theme-color" content="#101b19">
 <meta name="description" content="AIVYRA — Intelligence Beyond Limits. A Hybrid Virtual Office where Humans & AI Build the Future.">
-
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css">
-
 <title>AIVYRA — Virtual Office</title>
 </head>
 
@@ -19,7 +16,6 @@
 
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
-
     <a class="brand" href="#home">
       <span class="brand-mark">A</span>
       <span>
@@ -31,88 +27,50 @@
     <div class="workspace-label">WORKSPACE</div>
 
     <nav>
-      <a class="nav-link active" href="#home">
-        <span>⌂</span> Command Center
-      </a>
-
-      <a class="nav-link" href="#departments">
-        <span>▦</span> Departments
-      </a>
-
-      <a class="nav-link" href="#team">
-        <span>♙</span> AI Team
-      </a>
-
-      <a class="nav-link" href="#projects">
-        <span>▤</span> Projects & Tasks
-      </a>
-
-      <a class="nav-link" href="#meetings">
-        <span>◷</span> Meeting Room
-      </a>
-
-      <a class="nav-link" href="#knowledge">
-        <span>▧</span> Knowledge Center
-      </a>
+      <a class="nav-link active" href="#home"><span>⌂</span> Command Center</a>
+      <a class="nav-link" href="#departments"><span>▦</span> Departments</a>
+      <a class="nav-link" href="#team"><span>♙</span> AI Team</a>
+      <a class="nav-link" href="#projects"><span>▤</span> Projects & Tasks</a>
+      <a class="nav-link" href="#meetings"><span>◷</span> Meeting Room</a>
+      <a class="nav-link" href="#knowledge"><span>▧</span> Knowledge Center</a>
     </nav>
 
     <div class="sidebar-bottom">
       <div class="status-dot"></div>
       <span>Workspace prototype</span>
-      <span class="version">v0.1</span>
+      <span class="version">v0.2</span>
     </div>
-
   </aside>
 
-
-  <!-- MAIN CONTENT -->
+  <!-- MAIN -->
   <main class="main" id="home">
 
     <!-- TOPBAR -->
     <header class="topbar">
-
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu">
-        ☰
-      </button>
-
-      <div class="crumb">
-        AIVYRA <span>/</span> <b>Command Center</b>
-      </div>
-
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="crumb">AIVYRA <span>/</span> <b>Command Center</b></div>
       <div class="top-actions">
         <button class="icon-btn" title="Notifications">♧</button>
         <div class="avatar">MD</div>
       </div>
-
     </header>
 
-
-    <!-- WELCOME SECTION -->
+    <!-- WELCOME -->
     <section class="welcome">
-
       <div>
         <div class="eyebrow">AIVYRA • YOUR WORKSPACE</div>
-
-        <h1>
-          Welcome, <em>Managing Director.</em>
-        </h1>
-
-        <p>
-          Your AI-powered virtual office is ready to build the future.
-        </p>
+        <h1>Welcome, <em>Managing Director.</em></h1>
+        <p>Your AI-powered virtual office is ready to build the future.</p>
       </div>
 
       <div class="welcome-mark">
         AIVYRA
         <span>INTELLIGENCE BEYOND LIMITS</span>
       </div>
-
     </section>
-
 
     <!-- STATISTICS -->
     <section class="stats-grid">
-
       <article class="stat-card">
         <div class="stat-top">
           <span>ACTIVE PROJECTS</span>
@@ -124,11 +82,11 @@
 
       <article class="stat-card">
         <div class="stat-top">
-          <span>AI TEAM MEMBERS</span>
+          <span>AI TEAM ROLES</span>
           <span class="stat-icon">♙</span>
         </div>
         <strong>04</strong>
-        <small>AI roles configured</small>
+        <small>Planned AI positions</small>
       </article>
 
       <article class="stat-card">
@@ -148,26 +106,22 @@
         <strong>12</strong>
         <small>Illustrative only</small>
       </article>
-
     </section>
 
-
-    <!-- DEPARTMENTS AND ASSISTANT -->
+    <!-- DEPARTMENTS AND AI TEAM -->
     <section class="content-grid">
 
+      <!-- DEPARTMENTS -->
       <div class="panel departments" id="departments">
-
         <div class="section-head">
           <div>
             <div class="eyebrow">YOUR ORGANIZATION</div>
             <h2>Departments</h2>
           </div>
-
-          <span class="muted">4 active roles</span>
+          <span class="muted">4 departments</span>
         </div>
 
         <div class="department-grid">
-
           <article class="dept-card">
             <div class="dept-icon gold">✧</div>
             <div>
@@ -183,7 +137,7 @@
               <h3>Development</h3>
               <p>Web apps, code & integrations</p>
             </div>
-            <span class="pill">Active</span>
+            <span class="pill">Planned</span>
           </article>
 
           <article class="dept-card">
@@ -192,7 +146,7 @@
               <h3>Design Studio</h3>
               <p>UI, branding & creative work</p>
             </div>
-            <span class="pill">Active</span>
+            <span class="pill">Planned</span>
           </article>
 
           <article class="dept-card">
@@ -201,64 +155,77 @@
               <h3>Project Management</h3>
               <p>Tasks, planning & delivery</p>
             </div>
-            <span class="pill">Active</span>
+            <span class="pill">Planned</span>
+          </article>
+        </div>
+      </div>
+
+      <!-- AI TEAM -->
+      <div class="panel" id="team">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">YOUR DIGITAL WORKFORCE</div>
+            <h2>AI Team</h2>
+          </div>
+          <span class="muted">04 planned roles</span>
+        </div>
+
+        <div class="department-grid" style="grid-template-columns:1fr">
+
+          <article class="dept-card">
+            <div class="dept-icon gold">♛</div>
+            <div>
+              <h3>AI Chief Executive Officer</h3>
+              <p>Executive Office · Strategy & coordination</p>
+            </div>
+            <span class="pill live">Planned</span>
+          </article>
+
+          <article class="dept-card">
+            <div class="dept-icon blue">▣</div>
+            <div>
+              <h3>AI Project Manager</h3>
+              <p>Project Management · Task planning & delivery</p>
+            </div>
+            <span class="pill">Planned</span>
+          </article>
+
+          <article class="dept-card">
+            <div class="dept-icon rose">◈</div>
+            <div>
+              <h3>AI UI/UX Designer</h3>
+              <p>Design Studio · Interface & user experience</p>
+            </div>
+            <span class="pill">Planned</span>
+          </article>
+
+          <article class="dept-card">
+            <div class="dept-icon green">⌘</div>
+            <div>
+              <h3>AI Full-Stack Developer</h3>
+              <p>Development · Web apps & integrations</p>
+            </div>
+            <span class="pill">Planned</span>
           </article>
 
         </div>
       </div>
 
-
-      <!-- AI ASSISTANT -->
-      <div class="panel assistant" id="team">
-
-        <div class="section-head">
-          <div>
-            <div class="eyebrow">YOUR AI WORK PARTNER</div>
-            <h2>AI Assistant</h2>
-          </div>
-
-          <span class="online">
-            <i></i> UI preview
-          </span>
-        </div>
-
-        <div class="assistant-orb">✧</div>
-
-        <h3>Ready when you are.</h3>
-
-        <p>
-          Your AI office assistant will help coordinate projects,
-          organize tasks and support your decisions.
-          Live AI connection will be added in a later phase.
-        </p>
-
-        <button class="primary-btn" id="assistantBtn">
-          Open Assistant <span>↗</span>
-        </button>
-
-      </div>
-
     </section>
-
 
     <!-- PROJECTS AND MEETING ROOM -->
     <section class="content-grid lower-grid">
 
       <div class="panel" id="projects">
-
         <div class="section-head">
           <div>
             <div class="eyebrow">WORK IN PROGRESS</div>
             <h2>Project Board</h2>
           </div>
-
-          <button class="text-btn" id="newTaskBtn">
-            + New task
-          </button>
+          <button class="text-btn" id="newTaskBtn">+ New task</button>
         </div>
 
         <div class="task-list">
-
           <div class="task-row">
             <span class="task-check"></span>
             <div>
@@ -285,62 +252,44 @@
             </div>
             <span class="task-status planned">Planned</span>
           </div>
-
         </div>
-
       </div>
-
 
       <!-- MEETING ROOM -->
       <div class="panel" id="meetings">
-
         <div class="section-head">
           <div>
             <div class="eyebrow">COLLABORATION</div>
             <h2>Meeting Room</h2>
           </div>
-
           <span class="muted">Coming next</span>
         </div>
 
         <div class="meeting-empty">
           <div class="meeting-icon">◷</div>
-
           <b>Your meeting space</b>
-
           <p>
             Human + AI discussions, meeting notes
             and important decisions will live here.
           </p>
         </div>
-
       </div>
-
     </section>
-
 
     <!-- FOOTER -->
     <footer id="knowledge">
-
       <span>AIVYRA VIRTUAL OFFICE</span>
-
       <span>INTELLIGENCE BEYOND LIMITS</span>
-
-      <span>Hybrid Workspace · Prototype v0.1</span>
-
+      <span>Hybrid Workspace · Prototype v0.2</span>
     </footer>
 
   </main>
-
 </div>
-
 
 <!-- TOAST -->
 <div class="toast" id="toast" role="status"></div>
 
-
 <!-- JAVASCRIPT -->
 <script src="app.js"></script>
-
 </body>
 </html>
