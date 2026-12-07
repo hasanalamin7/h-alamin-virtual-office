@@ -1,5 +1,5 @@
 
-/* AIVYRA — Virtual Office Frontend v0.2 */
+/* AIVYRA — Virtual Office Frontend v0.3 */
 (() => {
   'use strict';
 
@@ -14,6 +14,7 @@
 
   let toastTimer;
 
+  // TOAST NOTIFICATION
   function showToast(message) {
     if (!toast) return;
 
@@ -69,7 +70,7 @@
     });
   }
 
-  // TASK STORAGE
+  // LOAD TASKS
   function loadTasks() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -80,6 +81,7 @@
     }
   }
 
+  // SAVE TASKS
   function saveTasks(tasks) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
@@ -91,23 +93,45 @@
     }
   }
 
+  // CREATE TASK
   function createTaskElement(task) {
     const row = document.createElement('div');
     row.className = 'task-row';
 
     if (task.completed) {
-      row.style.opacity = '0.6';
+      row.style.opacity = '0.65';
     }
 
+    // CHECKBOX WITH TICK MARK
     const check = document.createElement('button');
+
     check.type = 'button';
     check.className = 'task-check';
+
     check.setAttribute('aria-label', 'Toggle task completion');
     check.setAttribute('aria-pressed', String(Boolean(task.completed)));
 
-    check.style.background = task.completed
-      ? 'var(--green)'
-      : 'transparent';
+    check.style.cssText = `
+      width: 19px;
+      height: 19px;
+      min-width: 19px;
+      border: 1.5px solid var(--cyan);
+      border-radius: 5px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+      cursor: pointer;
+      transition: .2s;
+      background: ${task.completed ? 'var(--green)' : 'transparent'};
+      color: #ffffff;
+    `;
+
+    // SHOW WHITE TICK WHEN COMPLETED
+    check.textContent = task.completed ? '✓' : '';
 
     check.addEventListener('click', () => {
       const tasks = loadTasks();
@@ -119,14 +143,16 @@
 
       if (saveTasks(tasks)) {
         renderTasks();
+
         showToast(
           target.completed
-            ? 'Task completed!'
+            ? 'আলহামদুলিল্লাহ! Task completed.'
             : 'Task reopened.'
         );
       }
     });
 
+    // TASK DETAILS
     const details = document.createElement('div');
 
     const title = document.createElement('b');
@@ -141,7 +167,9 @@
 
     details.append(title, meta);
 
+    // TASK STATUS
     const status = document.createElement('span');
+
     status.className = task.completed
       ? 'task-status progress'
       : 'task-status planned';
@@ -150,23 +178,30 @@
       ? 'Completed'
       : 'Planned';
 
+    // DELETE BUTTON
     const remove = document.createElement('button');
+
     remove.type = 'button';
     remove.textContent = '×';
     remove.setAttribute('aria-label', 'Delete task');
+
     remove.style.cssText = `
       background: transparent;
       border: none;
       color: #e58cba;
-      font-size: 19px;
+      font-size: 20px;
       padding: 3px 7px;
+      cursor: pointer;
     `;
 
     remove.addEventListener('click', () => {
       const confirmed = window.confirm('এই Task মুছে ফেলতে চাস?');
+
       if (!confirmed) return;
 
-      const tasks = loadTasks().filter(item => item.id !== task.id);
+      const tasks = loadTasks().filter(
+        item => item.id !== task.id
+      );
 
       if (saveTasks(tasks)) {
         renderTasks();
@@ -179,6 +214,7 @@
     return row;
   }
 
+  // DISPLAY TASKS
   function renderTasks() {
     if (!taskList) return;
 
@@ -190,7 +226,9 @@
 
     tasks.forEach(task => {
       const element = createTaskElement(task);
+
       element.dataset.userTask = 'true';
+
       taskList.append(element);
     });
   }
@@ -222,7 +260,7 @@
   // INITIALIZE
   renderTasks();
 
-  console.info('AIVYRA Virtual Office v0.2 loaded.');
-  console.info('AI and database services are not connected yet.');
+  console.info('AIVYRA Virtual Office v0.3 loaded.');
+  console.info('Live AI and database services are not connected yet.');
 
 })();
