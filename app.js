@@ -83,7 +83,7 @@
       return true;
     } catch (error) {
       console.error(error);
-      showToast('Task সংরক্ষণ করা যায়নি।');
+      showToast('Could not save task.');
       return false;
     }
   }
@@ -189,7 +189,7 @@
     `;
 
     remove.addEventListener('click', () => {
-      if (!confirm('এই Task মুছে ফেলতে চাস?')) return;
+      if (!confirm('Delete this task?')) return;
 
       const tasks = loadTasks().filter(item => item.id !== task.id);
 
@@ -218,26 +218,6 @@
       taskList.append(element);
     });
   }
-
-  // ADD TASK
-  newTaskBtn?.addEventListener('click', () => {
-    const taskName = prompt('নতুন কাজের নাম লিখ:');
-
-    if (!taskName || !taskName.trim()) return;
-
-    const tasks = loadTasks();
-
-    tasks.unshift({
-      id: Date.now().toString(),
-      title: taskName.trim(),
-      completed: false
-    });
-
-    if (saveTasks(tasks)) {
-      renderTasks();
-      showToast('নতুন Task সংরক্ষিত হয়েছে।');
-    }
-  });
 
   // START
   renderTasks();
