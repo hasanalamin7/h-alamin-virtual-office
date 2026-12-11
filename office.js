@@ -32,12 +32,12 @@
     btn.onclick=()=>{
       if(btn.dataset.open) return; btn.dataset.open='1';
       const box=document.createElement('div');
-      box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0';
+      box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;width:100%;flex-basis:100%';
       box.innerHTML='<input placeholder="'+placeholder+'" style="flex:1;min-width:180px;padding:10px 12px;border-radius:10px;border:1px solid rgba(232,199,102,.5);background:transparent;color:inherit">'
         +(extra?'<select style="padding:10px;border-radius:10px;background:transparent;color:inherit;border:1px solid rgba(232,199,102,.5)">'+extra.map(o=>'<option>'+o+'</option>').join('')+'</select>':'')
         +'<button style="padding:10px 16px;border-radius:10px;border:0;background:#0b6b4f;color:#fff;font-weight:700;cursor:pointer">Save</button>'
         +'<button style="padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;cursor:pointer">Cancel</button>';
-      btn.parentNode.insertBefore(box,btn.nextSibling);
+      (btn.closest('.section-head')||btn.parentNode).after(box);
       const input=box.querySelector('input'); input.focus();
       const [save,cancel]=box.querySelectorAll('button');
       cancel.onclick=()=>{box.remove();delete btn.dataset.open;};
