@@ -10,7 +10,7 @@
   }
   let tasks=[],notes=[],decisions=[];
   function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-  const NAMES={'Ms. NOVA (ED)':'Ms Sara (ED)','Ms. NOVA':'Ms Sara','Ms. AURA (CEO)':'Ms Nora (CEO)','Ms. AURA':'Ms Nora','Mr. ATLAS':'Mr Araf','Ms. PIXEL':'Ms Jara','Mr. NEXUS':'Mr Anveer'};
+  const NAMES={'Ms. NOVA (ED)':'Ms Sara (ED)','Ms. NOVA':'Ms Sara','Ms. AURA (CEO)':'Ms Nora (CEO)','Ms. AURA':'Ms Nora','Mr. ATLAS':'Mr Araf','Ms. PIXEL':'Ms Jara','Mr. NEXUS':'Mr Anveer','MD আল-আমীন':'Mr Hasan Alamin (MD)'};
   function renderTasks(){
     const el=$('taskList'); if(!el) return;
     el.innerHTML=tasks.map(t=>'<div class="task-row"><span class="task-check"></span><div><b>'+esc(t.title)+'</b><small>'+esc(NAMES[t.owner]||t.owner)+'</small></div><span class="task-status">'+esc(t.status)+'</span></div>').join('')||'<p class="muted">No tasks yet.</p>';
@@ -48,7 +48,7 @@
       input.onkeydown=e=>{if(e.key==='Enter')save.onclick();};
     };
   }
-  inlineForm($('newTaskBtn'),'Task','New task name',['Ms Sara (ED)','Ms Nora (CEO)','Mr Araf','Ms Jara','Mr Anveer','MD Hasan Alamin'],
+  inlineForm($('newTaskBtn'),'Task','New task name',['Ms Sara (ED)','Ms Nora (CEO)','Mr Araf','Ms Jara','Mr Anveer','Mr Hasan Alamin (MD)'],
     (title,owner)=>api('aivyra_tasks',{method:'POST',body:JSON.stringify({title,owner,status:'Planned'})}));
   inlineForm($('newNoteBtn'),'Note','Write meeting note',null,
     text=>api('aivyra_notes',{method:'POST',body:JSON.stringify({text})}));
