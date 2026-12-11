@@ -13,7 +13,7 @@
   const NAMES={'Ms. NOVA (ED)':'Ms Sara (ED)','Ms. NOVA':'Ms Sara','Ms. AURA (CEO)':'Ms Nora (CEO)','Ms. AURA':'Ms Nora','Mr. ATLAS':'Mr Araf','Ms. PIXEL':'Ms Jara','Mr. NEXUS':'Mr Anveer','MD আল-আমীন':'Mr Hasan Alamin (MD)'};
   function renderTasks(){
     const el=$('taskList'); if(!el) return;
-    el.innerHTML=tasks.map(t=>'<div class="task-row"><span class="task-check"></span><div><b>'+esc(t.title)+'</b><small>'+esc(NAMES[t.owner]||t.owner)+'</small></div><span class="task-status">'+esc(t.status)+'</span></div>').join('')||'<p class="muted">No tasks yet.</p>';
+    el.innerHTML=tasks.map(t=>'<div class="task-row"><span class="task-check" style="color:#1db954;font-weight:900;text-align:center">'+(t.status==='Done'?'✓':'')+'</span><div><b>'+esc(t.title)+'</b><small>'+esc(NAMES[t.owner]||t.owner)+'</small></div><span class="task-status">'+esc(t.status)+'</span></div>').join('')||'<p class="muted">No tasks yet.</p>';
   }
   const DECISIONS={'সব কাজ ফ্রি টুলসে হবে, কোনো টাকা বিনিয়োগ নয়':'All work on free tools, no money invested','Human-led Agentic AI: MD সিদ্ধান্ত, ED বাস্তবায়ন':'Human-led Agentic AI: MD decides, ED executes'};
   function renderList(el,rows,empty){
