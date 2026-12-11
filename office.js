@@ -15,6 +15,7 @@
     const el=$('taskList'); if(!el) return;
     el.innerHTML=tasks.map(t=>'<div class="task-row"><span class="task-check"></span><div><b>'+esc(t.title)+'</b><small>'+esc(NAMES[t.owner]||t.owner)+'</small></div><span class="task-status">'+esc(t.status)+'</span></div>').join('')||'<p class="muted">No tasks yet.</p>';
   }
+  const DECISIONS={'সব কাজ ফ্রি টুলসে হবে, কোনো টাকা বিনিয়োগ নয়':'All work on free tools, no money invested','Human-led Agentic AI: MD সিদ্ধান্ত, ED বাস্তবায়ন':'Human-led Agentic AI: MD decides, ED executes'};
   function renderList(el,rows,empty){
     if(!el) return;
     el.innerHTML=rows.length?rows.map(n=>'<div class="task-row"><div><b>'+esc(n.text)+'</b><small>'+String(n.created_at).slice(0,10)+'</small></div></div>').join(''):'<p class="muted">'+empty+'</p>';
