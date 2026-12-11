@@ -29,4 +29,5 @@
   box.querySelector('#msgSend').onclick=send;
   input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
   btn.onclick=()=>{box.style.display=box.style.display==='none'?'flex':'none';};
+  setTimeout(()=>{box.style.display='flex';const w=document.querySelector('.welcome');if(w)w.scrollIntoView({behavior:'smooth',block:'start'});},1200);
 })();
