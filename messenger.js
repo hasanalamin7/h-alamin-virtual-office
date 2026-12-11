@@ -15,17 +15,16 @@
     list.appendChild(d); list.scrollTop=list.scrollHeight;
   }
   add('আসসালামু আলাইকুম। আমি AIVYRA VIRTUAL OFFICE এর AI প্রতিনিধি। আপনাকে কি সহযোগিতা করতে পারি, স্যার।',false);
-  function reply(q){
-    q=q.toLowerCase();
-    if(q.includes('aivyra')||q.includes('অফিস')) return 'AIVYRA হলো Human-led Agentic AI Virtual Office। MD আল-আমীন, ED Ms. NOVA।';
-    if(q.includes('টিম')||q.includes('team')) return 'আমাদের টিম: Ms. NOVA (ED), Ms. AURA (CEO), Mr. ATLAS, Ms. PIXEL, Mr. NEXUS।';
-    if(q.includes('কাজ')||q.includes('task')) return 'Project Board-এ আমাদের চলমান কাজ দেখতে পারবেন।';
-    return 'ধন্যবাদ! আপনার মেসেজ পেয়েছি। পুরো AI উত্তর শীঘ্রই চালু হচ্ছে।';
-  }
-  function send(){
+  async function send(){
     const v=input.value.trim(); if(!v) return;
     add(v,true); input.value='';
-    setTimeout(()=>add(reply(v),false),500);
+    add('...',false);
+    try{
+      const r=await fetch('https://rtevxoywkcvbprafkhxr.supabase.co/functions/v1/aivyra-chat',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a','Authorization':'Bearer sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a'},body:JSON.stringify({message:v})});
+      const data=await r.json();
+      list.lastChild.textContent=data.reply||'দুঃখিত, এখন উত্তর দিতে পারছি না।';
+    }catch(e){ list.lastChild.textContent='দুঃখিত, সংযোগে সমস্যা হচ্ছে।'; }
+    list.scrollTop=list.scrollHeight;
   }
   box.querySelector('#msgSend').onclick=send;
   input.addEventListener('keydown',e=>{if(e.key==='Enter')send()});
