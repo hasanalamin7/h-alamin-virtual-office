@@ -210,35 +210,20 @@
           <button class="text-btn" id="newTaskBtn">+ New task</button>
         </div>
 
-        <div class="task-list">
-          <div class="task-row">
-            <span class="task-check"></span>
-            <div><b>Build AIVYRA Virtual Office</b><small>Development · Priority high</small></div>
-            <span class="task-status progress">In progress</span>
-          </div>
-          <div class="task-row">
-            <span class="task-check"></span>
-            <div><b>Design Virtual Office Environment</b><small>Design Studio · Priority medium</small></div>
-            <span class="task-status planned">Planned</span>
-          </div>
-          <div class="task-row">
-            <span class="task-check"></span>
-            <div><b>Define AI Team Roles</b><small>Project Management · Priority high</small></div>
-            <span class="task-status planned">Planned</span>
-          </div>
-        </div>
+        <div class="task-list" id="taskList"></div>
       </div>
 
       <div class="panel" id="meetings">
         <div class="section-head">
           <div><div class="eyebrow">COLLABORATION</div><h2>Meeting Room</h2></div>
-          <span class="muted">Coming next</span>
+          <button class="text-btn" id="newNoteBtn">+ Note</button>
         </div>
-        <div class="meeting-empty">
-          <div class="meeting-icon">◷</div>
-          <b>Your meeting space</b>
-          <p>Human + AI discussions, meeting notes and important decisions will live here.</p>
+        <div class="task-list" id="noteList"></div>
+        <div class="section-head" style="margin-top:18px">
+          <div><div class="eyebrow">MD DECISIONS</div><h2>Decision Log</h2></div>
+          <button class="text-btn" id="newDecisionBtn">+ Decision</button>
         </div>
+        <div class="task-list" id="decisionList"></div>
       </div>
     </section>
 
@@ -253,5 +238,5 @@
 
 <div class="toast" id="toast" role="status"></div>
 <script src="app.js"></script>
-<script src="avatars1.js"></script><script src="avatars2.js"></script></body>
+<script src="avatars1.js"></script><script src="avatars2.js"></script><script src="office.js"></script></body>
 </html>
