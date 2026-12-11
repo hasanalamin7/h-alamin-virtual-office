@@ -2,6 +2,9 @@
 /* AIVYRA — Virtual Office Frontend v0.4 */
 (() => {
   'use strict';
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  if(location.hash) history.replaceState(null,'',location.pathname);
+  window.scrollTo(0,0);
 
   const sidebar = document.getElementById('sidebar');
   const menuBtn = document.getElementById('menuBtn');
