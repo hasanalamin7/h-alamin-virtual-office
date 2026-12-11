@@ -14,7 +14,7 @@
     d.style.cssText='max-width:85%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.5;'+(me?'align-self:flex-end;background:#0b6b4f;color:#fff':'align-self:flex-start;background:#1b3350');
     list.appendChild(d); list.scrollTop=list.scrollHeight;
   }
-  add('আসসালামু আলাইকুম! আমি AIVYRA Messenger। MD আল-আমীনের অফিসে স্বাগতম।',false);
+  add('আসসালামু আলাইকুম। আমি AIVYRA VIRTUAL OFFICE এর AI প্রতিনিধি। আপনাকে কি সহযোগিতা করতে পারি, স্যার।',false);
   function reply(q){
     q=q.toLowerCase();
     if(q.includes('aivyra')||q.includes('অফিস')) return 'AIVYRA হলো Human-led Agentic AI Virtual Office। MD আল-আমীন, ED Ms. NOVA।';
