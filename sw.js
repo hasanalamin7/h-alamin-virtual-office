@@ -1,5 +1,5 @@
 
-const CACHE_NAME = 'ha-virtual-office-v1';
+const CACHE_NAME = 'ha-virtual-office-v2';
 const APP_FILES = [
   './',
   './index.html',
@@ -27,18 +27,16 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
+  // Network-first: always try the live site so updates appear immediately,
+  // and fall back to the cache only when offline.
   event.respondWith(
-    caches.match(event.request).then(cached => {
-      if (cached) return cached;
-
-      return fetch(event.request).then(response => {
-        if (!response || !response.ok || response.type === 'opaque') {
-          return response;
-        }
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+    fetch(event.request).then(response => {
+      if (!response || !response.ok || response.type === 'opaque') {
         return response;
-      }).catch(() => caches.match('./index.html'));
-    })
+      }
+      const copy = response.clone();
+      caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+      return response;
+    }).catch(() => caches.match(event.request).then(cached => cached || caches.match('./index.html')))
   );
 });
