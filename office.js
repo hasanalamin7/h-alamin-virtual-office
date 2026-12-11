@@ -10,16 +10,10 @@
   }
   let tasks=[],notes=[],decisions=[];
   function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+  const NAMES={'Ms. NOVA (ED)':'Ms Sara (ED)','Ms. NOVA':'Ms Sara','Ms. AURA (CEO)':'Ms Nora (CEO)','Ms. AURA':'Ms Nora','Mr. ATLAS':'Mr Araf','Ms. PIXEL':'Ms Jara','Mr. NEXUS':'Mr Anveer'};
   function renderTasks(){
     const el=$('taskList'); if(!el) return;
-    el.innerHTML=tasks.map(t=>'<div class="task-row"><span class="task-check"></span><div><b>'+esc(t.title)+'</b><small>'+esc(t.owner)+'</small></div><button class="task-status" data-id="'+t.id+'" style="cursor:pointer;border:0">'+esc(t.status)+'</button></div>').join('')||'<p class="muted">কোনো টাস্ক নেই।</p>';
-    el.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
-      const order=['Planned','In progress','Done'];
-      const t=tasks.find(x=>x.id==b.dataset.id);
-      const next=order[(order.indexOf(t.status)+1)%3];
-      await api('aivyra_tasks?id=eq.'+t.id,{method:'PATCH',body:JSON.stringify({status:next})});
-      t.status=next; renderTasks();
-    });
+    el.innerHTML=tasks.map(t=>'<div class="task-row"><span class="task-check"></span><div><b>'+esc(t.title)+'</b><small>'+esc(NAMES[t.owner]||t.owner)+'</small></div><span class="task-status">'+esc(t.status)+'</span></div>').join('')||'<p class="muted">No tasks yet.</p>';
   }
   function renderList(el,rows,empty){
     if(!el) return;
@@ -31,26 +25,34 @@
       notes=await api('aivyra_notes?select=*&order=id.desc');
       decisions=await api('aivyra_decisions?select=*&order=id.desc');
     }catch(e){ console.error(e); }
-    renderTasks(); renderList($('noteList'),notes,'এখনো কোনো মিটিং নোট নেই।'); renderList($('decisionList'),decisions,'কোনো সিদ্ধান্ত নেই।');
+    renderTasks(); renderList($('noteList'),notes,'No meeting notes yet.'); renderList($('decisionList'),decisions,'No decisions yet.');
   }
-  const nt=$('newTaskBtn');
-  if(nt) nt.onclick=async()=>{
-    const title=prompt('নতুন টাস্কের নাম:'); if(!title) return;
-    const owner=prompt('কার দায়িত্ব?','Ms. NOVA (ED)')||'Ms. NOVA (ED)';
-    await api('aivyra_tasks',{method:'POST',body:JSON.stringify({title,owner,status:'Planned'})});
-    loadAll();
-  };
-  const nn=$('newNoteBtn');
-  if(nn) nn.onclick=async()=>{
-    const text=prompt('মিটিং নোট লিখুন:'); if(!text) return;
-    await api('aivyra_notes',{method:'POST',body:JSON.stringify({text})});
-    loadAll();
-  };
-  const nd=$('newDecisionBtn');
-  if(nd) nd.onclick=async()=>{
-    const text=prompt('MD-র সিদ্ধান্ত লিখুন:'); if(!text) return;
-    await api('aivyra_decisions',{method:'POST',body:JSON.stringify({text})});
-    loadAll();
-  };
+  function inlineForm(btn,label,placeholder,extra,onSave){
+    if(!btn) return;
+    btn.onclick=()=>{
+      if(btn.dataset.open) return; btn.dataset.open='1';
+      const box=document.createElement('div');
+      box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0';
+      box.innerHTML='<input placeholder="'+placeholder+'" style="flex:1;min-width:180px;padding:10px 12px;border-radius:10px;border:1px solid rgba(232,199,102,.5);background:transparent;color:inherit">'
+        +(extra?'<select style="padding:10px;border-radius:10px;background:transparent;color:inherit;border:1px solid rgba(232,199,102,.5)">'+extra.map(o=>'<option>'+o+'</option>').join('')+'</select>':'')
+        +'<button style="padding:10px 16px;border-radius:10px;border:0;background:#0b6b4f;color:#fff;font-weight:700;cursor:pointer">Save</button>'
+        +'<button style="padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;cursor:pointer">Cancel</button>';
+      btn.parentNode.insertBefore(box,btn.nextSibling);
+      const input=box.querySelector('input'); input.focus();
+      const [save,cancel]=box.querySelectorAll('button');
+      cancel.onclick=()=>{box.remove();delete btn.dataset.open;};
+      save.onclick=async()=>{const v=input.value.trim(); if(!v){input.focus();return;}
+        save.textContent='Saving...';
+        try{await onSave(v,extra?box.querySelector('select').value:null); box.remove(); delete btn.dataset.open; loadAll();}
+        catch(e){save.textContent='Save'; alert('Could not save. Please try again.');}};
+      input.onkeydown=e=>{if(e.key==='Enter')save.onclick();};
+    };
+  }
+  inlineForm($('newTaskBtn'),'Task','New task name',['Ms Sara (ED)','Ms Nora (CEO)','Mr Araf','Ms Jara','Mr Anveer','MD Hasan Alamin'],
+    (title,owner)=>api('aivyra_tasks',{method:'POST',body:JSON.stringify({title,owner,status:'Planned'})}));
+  inlineForm($('newNoteBtn'),'Note','Write meeting note',null,
+    text=>api('aivyra_notes',{method:'POST',body:JSON.stringify({text})}));
+  inlineForm($('newDecisionBtn'),'Decision','Write MD decision',null,
+    text=>api('aivyra_decisions',{method:'POST',body:JSON.stringify({text})}));
   loadAll();
 })();
