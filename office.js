@@ -32,7 +32,8 @@
   };
   function officeOpenNow(){
     try{
-      const h=parseInt(new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:STATUS.officeHours.timezone}).format(new Date()),10);
+      const parts=new Intl.DateTimeFormat('en-GB',{hour:'numeric',hourCycle:'h23',timeZone:STATUS.officeHours.timezone}).formatToParts(new Date());
+      const h=parseInt((parts.find(p=>p.type==='hour')||{}).value,10)%24;
       return h>=STATUS.officeHours.start && h<STATUS.officeHours.end;
     }catch(e){ return true; }
   }
