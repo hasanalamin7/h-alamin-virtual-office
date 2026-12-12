@@ -15,8 +15,19 @@
     list.appendChild(d); list.scrollTop=list.scrollHeight;
   }
   add('আসসালামু আলাইকুম। আমি AIVYRA VIRTUAL OFFICE এর AI প্রতিনিধি। আপনাকে কি সহযোগিতা করতে পারি, স্যার।',false);
+  const chips=document.createElement('div');
+  chips.style.cssText='display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:95%';
+  ['ওয়েবসাইট বানাতে চাই','অ্যাপ্লিকেশন বানাতে চাই','AI অ্যাসিস্ট্যান্ট চাই','আপনারা কী কী কাজ করেন?'].forEach(t=>{
+    const c=document.createElement('button');
+    c.textContent=t;
+    c.style.cssText='background:transparent;border:1px solid #d4af37;color:#e8c766;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer';
+    c.onclick=()=>{chips.style.display='none';input.value=t;send();};
+    chips.appendChild(c);
+  });
+  list.appendChild(chips);
   async function send(){
     const v=input.value.trim(); if(!v) return;
+    chips.style.display='none';
     add(v,true); input.value='';
     add('...',false);
     try{
