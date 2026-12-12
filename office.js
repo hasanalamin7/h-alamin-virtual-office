@@ -160,7 +160,7 @@
   // ===== LOGIN (Supabase Auth, email + password) =====
   function updateAuthBtn(){
     const b=$('authBtn'); if(!b) return;
-    b.textContent=(session&&session.access_token)?'Logout':'Login';
+    b.innerHTML='<span>⚿</span> '+((session&&session.access_token)?'Logout':'Login');
     b.title=(session&&session.user&&session.user.email)?session.user.email:'';
   }
   async function signIn(email,password){
@@ -183,7 +183,7 @@
   function wireAuth(){
     const panel=$('loginPanel'),btn=$('authBtn');
     if(!panel||!btn) return;
-    btn.onclick=async()=>{
+    btn.onclick=async(e)=>{ e.preventDefault();
       if(session&&session.access_token){ await signOut(); updateAuthBtn(); loadAll(); }
       else{ panel.style.display='flex'; const em=$('loginEmail'); if(em) em.focus(); }
     };
