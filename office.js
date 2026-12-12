@@ -11,6 +11,13 @@
   let tasks=[],notes=[],decisions=[];
   function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
   const NAMES={'Ms. NOVA (ED)':'Ms Sara (ED)','Ms. NOVA':'Ms Sara','Ms. AURA (CEO)':'Ms Nora (CEO)','Ms. AURA':'Ms Nora','Mr. ATLAS':'Mr Araf','Ms. PIXEL':'Ms Zara','Ms Jara':'Ms Zara','Mr. NEXUS':'Mr Anveer','MD আল-আমীন':'Mr Hasan Alamin (MD)'};
+  function renderStats(){
+    const open=tasks.filter(t=>t.status!=='Done').length;
+    const done=tasks.filter(t=>t.status==='Done').length;
+    const fmt=n=>String(n).padStart(2,'0');
+    if($('openTasksStat')) $('openTasksStat').textContent=fmt(open);
+    if($('completedStat')) $('completedStat').textContent=fmt(done);
+  }
   function renderTasks(){
     const el=$('taskList'); if(!el) return;
     el.innerHTML=tasks.map(t=>'<div class="task-row"><span class="task-check" style="color:#1db954;font-weight:900;text-align:center">'+(t.status==='Done'?'✓':'')+'</span><div><b>'+esc(t.title)+'</b><small>'+esc(NAMES[t.owner]||t.owner)+'</small></div><span class="task-status">'+esc(t.status)+'</span></div>').join('')||'<p class="muted">No tasks yet.</p>';
@@ -53,34 +60,7 @@
       notes=await api('aivyra_notes?select=*&order=id.desc');
       decisions=await api('aivyra_decisions?select=*&order=id.desc');
     }catch(e){ console.error(e); }
-    renderTasks(); renderDesks(); renderList($('noteList'),notes,'No meeting notes yet.'); renderList($('decisionList'),decisions,'No decisions yet.');
+    renderStats(); renderTasks(); renderDesks(); renderList($('noteList'),notes,'No meeting notes yet.'); renderList($('decisionList'),decisions,'No decisions yet.');
   }
-  function inlineForm(btn,label,placeholder,extra,onSave){
-    if(!btn) return;
-    btn.onclick=()=>{
-      if(btn.dataset.open) return; btn.dataset.open='1';
-      const box=document.createElement('div');
-      box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;width:100%;flex-basis:100%';
-      box.innerHTML='<input placeholder="'+placeholder+'" style="flex:1;min-width:180px;padding:10px 12px;border-radius:10px;border:1px solid rgba(232,199,102,.5);background:transparent;color:inherit">'
-        +(extra?'<select style="padding:10px;border-radius:10px;background:transparent;color:inherit;border:1px solid rgba(232,199,102,.5)">'+extra.map(o=>'<option>'+o+'</option>').join('')+'</select>':'')
-        +'<button style="padding:10px 16px;border-radius:10px;border:0;background:#0b6b4f;color:#fff;font-weight:700;cursor:pointer">Save</button>'
-        +'<button style="padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;cursor:pointer">Cancel</button>';
-      (btn.closest('.section-head')||btn.parentNode).after(box);
-      const input=box.querySelector('input'); input.focus();
-      const [save,cancel]=box.querySelectorAll('button');
-      cancel.onclick=()=>{box.remove();delete btn.dataset.open;};
-      save.onclick=async()=>{const v=input.value.trim(); if(!v){input.focus();return;}
-        save.textContent='Saving...';
-        try{await onSave(v,extra?box.querySelector('select').value:null); box.remove(); delete btn.dataset.open; loadAll();}
-        catch(e){save.textContent='Save'; alert('Could not save. Please try again.');}};
-      input.onkeydown=e=>{if(e.key==='Enter')save.onclick();};
-    };
-  }
-  inlineForm($('newTaskBtn'),'Task','New task name',['Ms Sara (ED)','Ms Nora (CEO)','Mr Araf','Ms Zara','Mr Anveer','Mr Hasan Alamin (MD)'],
-    (title,owner)=>api('aivyra_tasks',{method:'POST',body:JSON.stringify({title,owner,status:'Planned'})}));
-  inlineForm($('newNoteBtn'),'Note','Write meeting note',null,
-    text=>api('aivyra_notes',{method:'POST',body:JSON.stringify({text})}));
-  inlineForm($('newDecisionBtn'),'Decision','Write MD decision',null,
-    text=>api('aivyra_decisions',{method:'POST',body:JSON.stringify({text})}));
   loadAll();
 })();

@@ -25,6 +25,7 @@
       <a class="nav-link active" href="#home"><span>⌂</span> Command Center</a>
       <a class="nav-link" href="#departments"><span>▦</span> Departments</a>
       <a class="nav-link" href="#team"><span>♙</span> Team</a>
+      <a class="nav-link" href="#desks"><span>▦</span> Desks</a>
       <a class="nav-link" href="#projects"><span>▤</span> Projects & Tasks</a>
       <a class="nav-link" href="#meetings"><span>◷</span> Meeting Room</a>
       <a class="nav-link" href="https://hasanalamin7.github.io/"><span>↩</span> Main Website</a>
@@ -67,16 +68,16 @@
         <strong>02</strong><small>AIVYRA + main website</small>
       </article>
       <article class="stat-card">
-        <div class="stat-top"><span>AI TEAM ROLES</span><span class="stat-icon">♙</span></div>
+        <div class="stat-top"><span>TEAM MEMBERS</span><span class="stat-icon">♙</span></div>
         <strong>05</strong><small>Team positions</small>
       </article>
       <article class="stat-card">
         <div class="stat-top"><span>OPEN TASKS</span><span class="stat-icon">✓</span></div>
-        <strong>07</strong><small>Live Project Board</small>
+        <strong id="openTasksStat">08</strong><small>Live Project Board</small>
       </article>
       <article class="stat-card">
         <div class="stat-top"><span>COMPLETED</span><span class="stat-icon">✦</span></div>
-        <strong>02</strong><small>Completed and verified</small>
+        <strong id="completedStat">02</strong><small>Completed and verified</small>
       </article>
     </section>
 
@@ -215,7 +216,6 @@
       <div class="panel" id="projects">
         <div class="section-head">
           <div><div class="eyebrow">WORK IN PROGRESS</div><h2>Project Board</h2></div>
-          <button class="text-btn" id="newTaskBtn">+ New task</button>
         </div>
 
         <div class="task-list" id="taskList"></div>
@@ -224,12 +224,10 @@
       <div class="panel" id="meetings">
         <div class="section-head">
           <div><div class="eyebrow">COLLABORATION</div><h2>Meeting Room</h2></div>
-          <button class="text-btn" id="newNoteBtn">+ Note</button>
         </div>
         <div class="task-list" id="noteList"></div>
         <div class="section-head" style="margin-top:18px">
           <div><div class="eyebrow">MD DECISIONS</div><h2>Decision Log</h2></div>
-          <button class="text-btn" id="newDecisionBtn">+ Decision</button>
         </div>
         <div class="task-list" id="decisionList"></div>
       </div>
@@ -238,7 +236,6 @@
     <footer id="knowledge">
       <span>AIVYRA VIRTUAL OFFICE</span>
       <span>INTELLIGENCE BEYOND LIMITS</span>
-      <span>AIVYRA Virtual Office</span>
     </footer>
 
   </main>
