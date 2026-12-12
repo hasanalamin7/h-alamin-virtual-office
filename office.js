@@ -8,6 +8,61 @@
     if(!r.ok) throw new Error(await r.text());
     return r.status===204?null:r.json();
   }
+
+  // ===== STATUS CONFIG (ED edits here only; visitors cannot change) =====
+  // Employee status: 'Active' | 'Inactive' | 'Vacation'
+  // Department status: 'Active' | 'Inactive'
+  // Outside office hours everyone shows Inactive automatically,
+  // except anyone on Vacation stays Vacation.
+  const STATUS={
+    officeHours:{start:10,end:20,timezone:'Asia/Qatar'},
+    employees:{
+      'Ms Sara':'Active',
+      'Ms Nora':'Active',
+      'Mr Araf':'Active',
+      'Ms Zara':'Active',
+      'Mr Anveer':'Active'
+    },
+    departments:{
+      'Executive Office':'Active',
+      'Development':'Active',
+      'Design Studio':'Active',
+      'Project Management':'Active'
+    }
+  };
+  function officeOpenNow(){
+    try{
+      const h=parseInt(new Intl.DateTimeFormat('en-GB',{hour:'numeric',hour12:false,timeZone:STATUS.officeHours.timezone}).format(new Date()),10);
+      return h>=STATUS.officeHours.start && h<STATUS.officeHours.end;
+    }catch(e){ return true; }
+  }
+  function applyStatus(){
+    if(!document.getElementById('statusPillCss')){
+      const s=document.createElement('style'); s.id='statusPillCss';
+      s.textContent='.pill.inactive{background:rgba(120,130,125,.25)!important;color:#9aa7a0!important;border:1px solid rgba(154,167,160,.5)}.pill.vacation{background:rgba(245,158,11,.18)!important;color:#f59e0b!important;border:1px solid rgba(245,158,11,.55)}';
+      document.head.appendChild(s);
+    }
+    const open=officeOpenNow();
+    function setBadge(badge,st){
+      if(!open && st==='Active') st='Inactive';
+      badge.textContent=st;
+      badge.classList.remove('live','inactive','vacation');
+      badge.classList.add(st==='Active'?'live':st==='Vacation'?'vacation':'inactive');
+    }
+    document.querySelectorAll('#departments .dept-card').forEach(card=>{
+      const name=(card.querySelector('h3')||{}).textContent;
+      const badge=card.querySelector('.pill');
+      if(badge&&name) setBadge(badge,STATUS.departments[name.trim()]||'Active');
+    });
+    document.querySelectorAll('#team .profile-card').forEach(card=>{
+      const name=(card.querySelector('h3')||{}).textContent;
+      const badge=card.querySelector('.pill');
+      if(badge&&name) setBadge(badge,STATUS.employees[name.trim()]||'Active');
+    });
+  }
+  applyStatus();
+  setInterval(applyStatus,60000);
+
   let tasks=[],notes=[],decisions=[];
   function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
   const NAMES={'Ms. NOVA (ED)':'Ms Sara (ED)','Ms. NOVA':'Ms Sara','Ms. AURA (CEO)':'Ms Nora (CEO)','Ms. AURA':'Ms Nora','Mr. ATLAS':'Mr Araf','Ms. PIXEL':'Ms Zara','Ms Jara':'Ms Zara','Mr. NEXUS':'Mr Anveer','MD আল-আমীন':'Mr Hasan Alamin (MD)'};
