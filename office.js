@@ -3,8 +3,13 @@
   const SUPABASE_URL='https://rtevxoywkcvbprafkhxr.supabase.co';
   const SUPABASE_KEY='sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a';
   const $=id=>document.getElementById(id);
+  let session=null;
+  try{ session=JSON.parse(sessionStorage.getItem('aivyra-session')||'null'); }catch(e){}
+  function authHeaders(){
+    return {apikey:SUPABASE_KEY,Authorization:'Bearer '+((session&&session.access_token)||SUPABASE_KEY),'Content-Type':'application/json'};
+  }
   async function api(path,opts){
-    const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,Object.assign({headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY,'Content-Type':'application/json',Prefer:'return=representation'}},opts||{}));
+    const r=await fetch(SUPABASE_URL+'/rest/v1/'+path,Object.assign({headers:Object.assign(authHeaders(),{Prefer:'return=representation'})},opts||{}));
     if(!r.ok) throw new Error(await r.text());
     return r.status===204?null:r.json();
   }
@@ -106,17 +111,103 @@
     });
   }
   const DECISIONS={'সব কাজ ফ্রি টুলসে হবে, কোনো টাকা বিনিয়োগ নয়':'All work on free tools, no money invested','Human-led Agentic AI: MD সিদ্ধান্ত, ED বাস্তবায়ন':'Human-led Agentic AI: MD decides, ED executes'};
-  function renderList(el,rows,empty){
+  const PEOPLE=['Mr Hasan Alamin','Ms Sara','Ms Nora','Mr Araf','Ms Zara','Mr Anveer','MD','ED','CEO'];
+  function attendees(text){
+    const found=PEOPLE.filter(p=>text.indexOf(p)>-1);
+    return found.length?found.join(', '):'Team meeting';
+  }
+  function fmtDate(s){
+    const d=new Date(s);
+    return isNaN(d)?String(s).slice(0,10):d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Qatar'});
+  }
+  function renderList(el,rows,empty,isNote){
     if(!el) return;
-    el.innerHTML=rows.length?rows.map(n=>'<div class="task-row"><div><b>'+esc(n.text)+'</b><small>'+String(n.created_at).slice(0,10)+'</small></div></div>').join(''):'<p class="muted">'+empty+'</p>';
+    const q=(($('meetingSearch')||{}).value||'').trim().toLowerCase();
+    const shown=q?rows.filter(n=>String(n.text).toLowerCase().indexOf(q)>-1||fmtDate(n.created_at).toLowerCase().indexOf(q)>-1):rows;
+    el.innerHTML=shown.length?shown.map(n=>{
+      const text=DECISIONS[n.text]||n.text;
+      const meta=fmtDate(n.created_at)+(isNote?' · Attendees: '+attendees(String(n.text)):'');
+      return '<div class="task-row"><div><b>'+esc(text)+'</b><small>'+esc(meta)+'</small></div></div>';
+    }).join(''):'<p class="muted">'+(q?'No matches found.':empty)+'</p>';
+  }
+  function renderMeetings(){
+    renderList($('noteList'),notes,'No meeting notes yet.',true);
+    renderList($('decisionList'),decisions,'No decisions yet.',false);
+  }
+  const LOCKED='<p class="muted">🔒 Internal — please log in to view.</p>';
+  function renderLocked(){
+    tasks=[]; notes=[]; decisions=[];
+    if($('openTasksStat')) $('openTasksStat').textContent='—';
+    if($('completedStat')) $('completedStat').textContent='—';
+    if($('taskList')) $('taskList').innerHTML=LOCKED;
+    if($('noteList')) $('noteList').innerHTML=LOCKED;
+    if($('decisionList')) $('decisionList').innerHTML=LOCKED;
+    const dl=$('deskList');
+    if(dl) dl.innerHTML=DESKS.map(d=>'<div class="desk-card" style="border:2px solid '+d.color+';border-top:8px solid '+d.color+';border-radius:14px;padding:14px"><h3 style="margin:0 0 4px;color:'+d.color+'">'+d.name+'</h3><small>'+d.role+'</small><div style="margin-top:10px" class="muted">🔒 Log in to view pending work</div></div>').join('');
+    if($('meetingSearch')) $('meetingSearch').style.display='none';
   }
   async function loadAll(){
+    if(!session||!session.access_token){ renderLocked(); return; }
     try{
       tasks=await api('aivyra_tasks?select=*&order=id.asc');
       notes=await api('aivyra_notes?select=*&order=id.desc');
       decisions=await api('aivyra_decisions?select=*&order=id.desc');
     }catch(e){ console.error(e); }
-    renderStats(); renderTasks(); renderDesks(); renderList($('noteList'),notes,'No meeting notes yet.'); renderList($('decisionList'),decisions,'No decisions yet.');
+    if($('meetingSearch')) $('meetingSearch').style.display='block';
+    renderStats(); renderTasks(); renderDesks(); renderMeetings();
   }
+
+  // ===== LOGIN (Supabase Auth, email + password) =====
+  function updateAuthBtn(){
+    const b=$('authBtn'); if(!b) return;
+    b.textContent=(session&&session.access_token)?'Logout':'Login';
+    b.title=(session&&session.user&&session.user.email)?session.user.email:'';
+  }
+  async function signIn(email,password){
+    const r=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type=password',{
+      method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},
+      body:JSON.stringify({email:email,password:password})
+    });
+    const data=await r.json().catch(()=>({}));
+    if(!r.ok||!data.access_token) throw new Error(data.error_description||data.msg||'Login failed. Check email and password.');
+    session=data;
+    sessionStorage.setItem('aivyra-session',JSON.stringify(session));
+  }
+  async function signOut(){
+    try{
+      await fetch(SUPABASE_URL+'/auth/v1/logout',{method:'POST',headers:authHeaders()});
+    }catch(e){}
+    session=null;
+    sessionStorage.removeItem('aivyra-session');
+  }
+  function wireAuth(){
+    const panel=$('loginPanel'),btn=$('authBtn');
+    if(!panel||!btn) return;
+    btn.onclick=async()=>{
+      if(session&&session.access_token){ await signOut(); updateAuthBtn(); loadAll(); }
+      else{ panel.style.display='flex'; const em=$('loginEmail'); if(em) em.focus(); }
+    };
+    $('loginClose').onclick=()=>{ panel.style.display='none'; };
+    panel.addEventListener('click',e=>{ if(e.target===panel) panel.style.display='none'; });
+    async function submit(){
+      const err=$('loginError'); err.style.display='none';
+      const submitBtn=$('loginSubmit'); submitBtn.disabled=true; submitBtn.textContent='Signing in...';
+      try{
+        await signIn($('loginEmail').value.trim(),$('loginPassword').value);
+        $('loginPassword').value='';
+        panel.style.display='none';
+        updateAuthBtn(); loadAll();
+      }catch(e){
+        err.textContent=e.message; err.style.display='block';
+      }finally{
+        submitBtn.disabled=false; submitBtn.textContent='Sign In';
+      }
+    }
+    $('loginSubmit').onclick=submit;
+    $('loginPassword').addEventListener('keydown',e=>{ if(e.key==='Enter') submit(); });
+    const search=$('meetingSearch');
+    if(search) search.addEventListener('input',renderMeetings);
+  }
+  wireAuth(); updateAuthBtn();
   loadAll();
 })();
